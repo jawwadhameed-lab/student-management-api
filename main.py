@@ -4,6 +4,18 @@ from typing import Dict
 
 app = FastAPI(title="Student Management API", version="1.0")
 
+
+@app.get("/")
+def root():
+    return {
+        "message": "Student Management API is running",
+        "docs": "/docs",
+        "endpoints": {
+            "students": "/students",
+            "student_by_roll_no": "/students/{roll_no}",
+        },
+    }
+
 # Student data model
 class Student(BaseModel):
     roll_no: int
